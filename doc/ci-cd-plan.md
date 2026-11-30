@@ -40,15 +40,18 @@
   - Экспортный контроль: `ITSAppUsesNonExemptEncryption` = `false` в `Info.plist` (решение владельца 2026-11-28): в приложении только стандартное шифрование — DTLS/SRTP (WebRTC) и NIP-44, — поэтому App Store Connect не спрашивает о нём у каждой сборки.
 - **C.5. Журнал и документация.** Допущение № 16 в [webrtc-assumptions.md](webrtc-assumptions.md): TURN-секрет в тестовых сборках из CI, кто их получает, когда сменить. Workflow чата в CLAUDE.md, секреты CI в `config/README.md`.
 
+- **C.6. Xcode 27 до апреля 2027.** Первая сборка в TestFlight получила предупреждение 90725: она собрана с iOS 26.2 SDK (Xcode 26.3), а с апреля 2027 App Store Connect принимает только iOS 27 SDK (Xcode 27+). В GitHub Actions Xcode 27 есть в образе `runs-on: xcode-27` (macOS 27, только arm64), образы теперь привязаны к версии Xcode, а не macOS. Что сделать: в `chat-ios-testflight.yml` и `ios-testflight.yml` (notes) заменить `macos-15` на `xcode-27` и убрать шаг `xcode-select` на Xcode 26.3; проверить, что Flutter из `.fvmrc` собирает под Xcode 27 (локально и в CI), при необходимости обновить Flutter.
+
 Вне объёма: публичный релиз, скриншоты и описание в магазинах, push-уведомления (APNs и FCM потребуют capability и ключ APNs в Firebase), Crashlytics.
 
 ## Статус
 
 | Шаг | Статус |
 |---|---|
-| C.0 | впереди (владелец) |
+| C.0 | готово 2026-11-28 (приложения в App Store Connect и Google Play, секреты, профиль `match`) |
 | C.1 | готово 2026-11-27: подпись из `key.properties`, первый AAB (0.0.1, versionCode 1) собран локально для ручной загрузки; на устройстве release не проверен |
 | C.2 | готово 2026-11-27; проверен запуском C.3 |
 | C.3 | готово 2026-11-27; первый запуск прошёл 2026-11-28 |
-| C.4 | готово 2026-11-28; не запускался: нужны приложение в App Store Connect и `fastlane certificates` (C.0) |
-| C.5 | впереди |
+| C.4 | готово 2026-11-28: первая сборка 0.0.1 (1) загружена в TestFlight из CI; CocoaPods из iOS-проекта чата убран (иначе `flutter build ios` под `bundle exec` падал на `pod`) |
+| C.5 | готово 2026-11-30: допущение № 16, CLAUDE.md, `config/README.md`, README репозитория и чата |
+| C.6 | до апреля 2027 |

@@ -10,3 +10,7 @@
 | `TURN_TTL_SECONDS` | Optional, default `3600`. Lifetime of the minted TURN credentials; the caller restarts ICE with fresh ones after 5/6 of it. Set e.g. `120` to check the refresh without a one-hour call. |
 
 Run: the "… (TURN)" configurations in `.vscode/launch.json`, or `fvm flutter run --dart-define-from-file=../../config/turn.dev.json` from `packages/chat` (`../../../config/…` from the example).
+
+## CI
+
+Store builds of the chat (doc/ci-cd-plan.md) take the same value from GitHub secrets: `MOSTY_TURN_SECRET` → `TURN_DEV_SECRET`. `CALL_RELAY_ONLY`, `SIGNALING_URL` and `TURN_TTL_SECONDS` are not set in CI, so those builds use Remote Config and the defaults.
